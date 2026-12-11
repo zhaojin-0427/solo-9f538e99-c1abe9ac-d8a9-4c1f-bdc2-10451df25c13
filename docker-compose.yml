@@ -1,0 +1,89 @@
+# GSB storage gateway + node fleet simulator.
+#
+#   docker compose up --build        # start both services
+#   docker compose ps                # status / PIDs are visible in /diagnostics
+#   docker compose logs -f gateway
+#   docker compose down              # stop (named volume gsb-data keeps the volume)
+#   docker compose down -v           # stop AND delete the persisted volume
+#
+# The gateway is the authoritative data plane (published on :${GATEWAY_HOST_PORT:-8080});
+# the node fleet simulates nodes 0..3 caches and reclaim callbacks on :${NODES_HOST_PORT:-8081}.
+# The two processes are long-lived: all hotfix/rollback transitions are in-process
+# mode switches, so both PIDs stay stable; `docker compose restart` exercises the
+# original-volume restart / fencing path.
+
+name: gsb-storage
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gsb-storage-gateway:1.0.0
+    container_name: gsb-gateway
+    command: ["python", "-m", "gateway.server"]
+    ports:
+      - "${GATEWAY_HOST_PORT:-8080}:8080"
+    environment:
+      GATEWAY_HOST: "0.0.0.0"
+      GATEWAY_PORT: "8080"
+      NODES_BASE_URL: "http://nodes:8081"
+      VOLUME_DIR: "/data/volume"
+      VOLUME_LIMIT_BYTES: "25165824"
+      GW_DATA_TIMEOUT_MS: "${GW_DATA_TIMEOUT_MS:-2000}"
+      GSB_SERVER_WORKERS: "${GSB_SERVER_WORKERS:-0}"
+      INTERNAL_TOKEN: "${INTERNAL_TOKEN:-gsb-internal-dev-token}"
+      GSB_HTTP_LOG: "${GSB_HTTP_LOG:-}"
+    volumes:
+      - gsb-data:/data
+    depends_on:
+      nodes:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3).status==200 else 1)"]
+      interval: 2s
+      timeout: 4s
+      retries: 15
+      start_period: 2s
+    deploy:
+      resources:
+        limits:
+          # Application RSS is kept under 64 MiB and self-reported in
+          # /diagnostics; the cgroup ceiling is a safety margin above that.
+          memory: 128M
+    restart: "no"
+
+  nodes:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gsb-storage-gateway:1.0.0
+    container_name: gsb-nodes
+    command: ["python", "-m", "nodes.node_service"]
+    ports:
+      - "${NODES_HOST_PORT:-8081}:8081"
+    environment:
+      NODES_HOST: "0.0.0.0"
+      NODES_PORT: "8081"
+      GATEWAY_BASE_URL: "http://gateway:8080"
+      NODES_STATE_DIR: "/data/nodes"
+      GSB_SERVER_WORKERS: "${GSB_SERVER_WORKERS:-0}"
+      INTERNAL_TOKEN: "${INTERNAL_TOKEN:-gsb-internal-dev-token}"
+      GSB_HTTP_LOG: "${GSB_HTTP_LOG:-}"
+    volumes:
+      - gsb-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8081/health', timeout=3).status==200 else 1)"]
+      interval: 2s
+      timeout: 4s
+      retries: 15
+      start_period: 2s
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    restart: "no"
+
+volumes:
+  gsb-data:
+    name: gsb-data

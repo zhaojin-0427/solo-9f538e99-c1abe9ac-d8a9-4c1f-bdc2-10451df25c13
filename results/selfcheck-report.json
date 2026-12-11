@@ -1,0 +1,896 @@
+{
+  "total": 125,
+  "passed": 125,
+  "failed": 0,
+  "skipped": 0,
+  "duration_s": 12.38,
+  "metrics": {
+    "loads": [
+      {
+        "name": "conflict-key writes",
+        "count": 350,
+        "concurrency": 4,
+        "wall_ms": 2014.7,
+        "p50_ms": 22.29,
+        "p95_ms": 27.76,
+        "p99_ms": 28.96,
+        "max_ms": 30.06,
+        "failures": 0,
+        "socket_timeouts": 0,
+        "client_deadline_ms": 100.0,
+        "driver": "asyncio-single-thread"
+      },
+      {
+        "name": "healthy-key read/write",
+        "count": 350,
+        "concurrency": 4,
+        "wall_ms": 882.6,
+        "p50_ms": 9.61,
+        "p95_ms": 14.59,
+        "p99_ms": 19.44,
+        "max_ms": 20.27,
+        "failures": 0,
+        "socket_timeouts": 0,
+        "client_deadline_ms": 100.0,
+        "driver": "asyncio-single-thread"
+      }
+    ],
+    "load_profile": {
+      "count_per_class": 350,
+      "deadline_ms": 100,
+      "sla_p99_ms": 100,
+      "concurrency": 4,
+      "concurrency_source": "auto",
+      "cgroup_pids_max": "256",
+      "cgroup_cpu_max": "200000 100000",
+      "cpu_quota_cpus": 2.0,
+      "host_cpus": 12,
+      "constrained_cgroup": true
+    },
+    "initial_504_total": 3,
+    "hotfix_call_ms": 2.3,
+    "big_store": {
+      "count": 64,
+      "size_each": 262144,
+      "total_bytes": 16777216,
+      "seconds": 0.4,
+      "sample_entropy_bits_per_byte": 7.9975
+    },
+    "volume_after_big": {
+      "used_bytes": 17055821,
+      "used_on_disk_bytes": 17113088,
+      "limit_bytes": 25165824,
+      "headroom_bytes": 8110003,
+      "object_files": 79,
+      "key_count": 79
+    },
+    "stale_lease_id": "f11e513f8a144a45b300b70ec375d053",
+    "gateway_rss": {
+      "current_bytes": 30269440,
+      "peak_bytes": 30294016,
+      "peak_mib": 28.89
+    },
+    "volume_after_load": {
+      "used_bytes": 17061538,
+      "used_on_disk_bytes": 17195008,
+      "limit_bytes": 25165824,
+      "headroom_bytes": 8104286,
+      "object_files": 98,
+      "key_count": 98
+    },
+    "load": {
+      "conflict": {
+        "count": 350,
+        "p99_ms": 28.96,
+        "max_ms": 30.06,
+        "failures": 0
+      },
+      "healthy": {
+        "count": 350,
+        "p99_ms": 19.44,
+        "max_ms": 20.27,
+        "failures": 0
+      }
+    },
+    "disk_volume_bytes": 17061538,
+    "final": {
+      "mode": "fixed",
+      "pids": {
+        "gateway": 4442,
+        "nodes": 4440
+      },
+      "volume_bytes": 17062012,
+      "disk_reads": 94,
+      "intercepted": 2,
+      "timeouts_504_total": 2,
+      "max_rss_bytes": 26411008,
+      "responses": {
+        "200": 104,
+        "409": 1,
+        "201": 5,
+        "504": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "gateway /health 200",
+      "ok": true,
+      "detail": "",
+      "at_ms": 310.0
+    },
+    {
+      "name": "diagnostics reports gateway PID == spawned PID",
+      "ok": true,
+      "detail": "diag=4409 proc=4409",
+      "at_ms": 315.0
+    },
+    {
+      "name": "diagnostics reports node PID == spawned PID",
+      "ok": true,
+      "detail": "diag=4407 proc=4407",
+      "at_ms": 315.0
+    },
+    {
+      "name": "diagnostics contains mode",
+      "ok": true,
+      "detail": "keys=['blocked', 'blocked_keys', 'blocked_node_ids', 'blocked_nodes', 'blocked_requests', 'count_504', 'counters', 'disk_read_count', 'disk_reads', 'gateway_pid', 'intercept_count', 'intercepted', 'lease_rejections_409', 'leases', 'max_rss_bytes', 'max_rss_kb', 'mode', 'node_pid', 'nodes', 'nodes_pid']",
+      "at_ms": 315.0
+    },
+    {
+      "name": "diagnostics contains volume_bytes",
+      "ok": true,
+      "detail": "keys=['blocked', 'blocked_keys', 'blocked_node_ids', 'blocked_nodes', 'blocked_requests', 'count_504', 'counters', 'disk_read_count', 'disk_reads', 'gateway_pid', 'intercept_count', 'intercepted', 'lease_rejections_409', 'leases', 'max_rss_bytes', 'max_rss_kb', 'mode', 'node_pid', 'nodes', 'nodes_pid']",
+      "at_ms": 315.0
+    },
+    {
+      "name": "diagnostics contains disk_reads",
+      "ok": true,
+      "detail": "keys=['blocked', 'blocked_keys', 'blocked_node_ids', 'blocked_nodes', 'blocked_requests', 'count_504', 'counters', 'disk_read_count', 'disk_reads', 'gateway_pid', 'intercept_count', 'intercepted', 'lease_rejections_409', 'leases', 'max_rss_bytes', 'max_rss_kb', 'mode', 'node_pid', 'nodes', 'nodes_pid']",
+      "at_ms": 315.1
+    },
+    {
+      "name": "diagnostics contains blocked",
+      "ok": true,
+      "detail": "keys=['blocked', 'blocked_keys', 'blocked_node_ids', 'blocked_nodes', 'blocked_requests', 'count_504', 'counters', 'disk_read_count', 'disk_reads', 'gateway_pid', 'intercept_count', 'intercepted', 'lease_rejections_409', 'leases', 'max_rss_bytes', 'max_rss_kb', 'mode', 'node_pid', 'nodes', 'nodes_pid']",
+      "at_ms": 315.1
+    },
+    {
+      "name": "diagnostics contains intercepted",
+      "ok": true,
+      "detail": "keys=['blocked', 'blocked_keys', 'blocked_node_ids', 'blocked_nodes', 'blocked_requests', 'count_504', 'counters', 'disk_read_count', 'disk_reads', 'gateway_pid', 'intercept_count', 'intercepted', 'lease_rejections_409', 'leases', 'max_rss_bytes', 'max_rss_kb', 'mode', 'node_pid', 'nodes', 'nodes_pid']",
+      "at_ms": 315.1
+    },
+    {
+      "name": "diagnostics contains timeouts_504",
+      "ok": true,
+      "detail": "keys=['blocked', 'blocked_keys', 'blocked_node_ids', 'blocked_nodes', 'blocked_requests', 'count_504', 'counters', 'disk_read_count', 'disk_reads', 'gateway_pid', 'intercept_count', 'intercepted', 'lease_rejections_409', 'leases', 'max_rss_bytes', 'max_rss_kb', 'mode', 'node_pid', 'nodes', 'nodes_pid']",
+      "at_ms": 315.1
+    },
+    {
+      "name": "PUT object 201 with sha256",
+      "ok": true,
+      "detail": "status=201 body=b'{\"ok\":true,\"key\":\"contract-alpha\",\"version\":1,\"version_no\":1,\"sha256\":\"2127478322047f4e2d83336800bbc788db1aa12539003ef4250515f095a0a41e\",\"size\":21,\"key_id\":\"35d2af0c07fbe82d84865380805b09db\",\"committe' err=None",
+      "at_ms": 321.4
+    },
+    {
+      "name": "GET object bytes + sha headers",
+      "ok": true,
+      "detail": "status=200",
+      "at_ms": 323.0
+    },
+    {
+      "name": "1-byte key accepted",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"key\":\"k\",\"version\":1,\"version_no\":2,\"sha256\":\"ac1109c7f7fbafeea96ac1f50f731798fc579539582f3ab71b58c5fb5c420d5b\",\"size\":12,\"key_id\":\"8254c329a92850f6'",
+      "at_ms": 325.7
+    },
+    {
+      "name": "128-byte key accepted",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"key\":\"KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK\",\"version\":1,'",
+      "at_ms": 329.0
+    },
+    {
+      "name": "128-byte key round-trip",
+      "ok": true,
+      "detail": "",
+      "at_ms": 330.8
+    },
+    {
+      "name": "129-byte key -> 422",
+      "ok": true,
+      "detail": "status=422",
+      "at_ms": 331.8
+    },
+    {
+      "name": "empty key -> 422",
+      "ok": true,
+      "detail": "status=422 b'{\"error\":\"bad_key\",\"message\":\"key must be 1..128 UTF-8 bytes, got 0\",\"key_bytes\":0,\"key_limit\":[1,128]}'",
+      "at_ms": 332.7
+    },
+    {
+      "name": "UTF-8 key round-trip write",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"key\":\"\\xe9\\x94\\xae-unicode-01\",\"version\":1,\"version_no\":4,\"sha256\":\"8ebd1d68834cf3551b0380c1f2bb2f7a8d155fb5fd816bc08ff39c58d55228fe\",\"size\":12,\"key_id\":\"66d'",
+      "at_ms": 336.0
+    },
+    {
+      "name": "UTF-8 key round-trip read",
+      "ok": true,
+      "detail": "",
+      "at_ms": 337.3
+    },
+    {
+      "name": "1-byte value accepted",
+      "ok": true,
+      "detail": "",
+      "at_ms": 339.5
+    },
+    {
+      "name": "256KiB value accepted",
+      "ok": true,
+      "detail": "status=201 body=b'{\"ok\":true,\"key\":\"value-256k\",\"version\":1,\"version_no\":6,\"sha256\":\"97a2fc5541dcc9c06b99b2a84c34961fa0c3af20dba3968df2f96a56c6bc00c9\",\"size\":262144,\"key_id\":\"cf9'",
+      "at_ms": 343.3
+    },
+    {
+      "name": "256KiB value round-trip + digest",
+      "ok": true,
+      "detail": "",
+      "at_ms": 345.5
+    },
+    {
+      "name": "256KiB+1 value -> 422",
+      "ok": true,
+      "detail": "status=422",
+      "at_ms": 347.1
+    },
+    {
+      "name": "wrong SHA-256 -> 422 digest_mismatch",
+      "ok": true,
+      "detail": "status=422 b'{\"error\":\"digest_mismatch\",\"message\":\"supplied SHA-256 does not match object bytes\",\"expected_sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"actual_sha256\":\"ba7816bf8f01cf'",
+      "at_ms": 349.8
+    },
+    {
+      "name": "digest-rejected key is absent -> 404",
+      "ok": true,
+      "detail": "status=404",
+      "at_ms": 351.2
+    },
+    {
+      "name": "malformed lease JSON -> 422",
+      "ok": true,
+      "detail": "status=422",
+      "at_ms": 352.3
+    },
+    {
+      "name": "ttl_ms=0 -> 422",
+      "ok": true,
+      "detail": "status=422 b'{\"error\":\"bad_ttl\",\"message\":\"ttl_ms must be in [1,600000]\"}'",
+      "at_ms": 353.4
+    },
+    {
+      "name": "bad lease mode -> 422",
+      "ok": true,
+      "detail": "status=422",
+      "at_ms": 354.5
+    },
+    {
+      "name": "missing key GET -> 404",
+      "ok": true,
+      "detail": "status=404",
+      "at_ms": 355.7
+    },
+    {
+      "name": "JSON envelope write 201",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"key\":\"envelope-1\",\"version\":1,\"version_no\":7,\"sha256\":\"ee9ec72aeba92705a5a30a8c176030613706ec3b5f2252abc6783e94ec3deb65\",\"size\":15,\"key_id\":\"9455fd3'",
+      "at_ms": 358.8
+    },
+    {
+      "name": "JSON envelope read round-trip",
+      "ok": true,
+      "detail": "status=200",
+      "at_ms": 360.4
+    },
+    {
+      "name": "shared-read delegation granted on node 1",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"lease\":{\"lease_id\":\"4165a3c3daf5432fae895154b687d4cc\",\"lease_no\":1,\"mode\":\"read\",\"delegation\":\"shared-read\",\"keys\":[\"lease-read-1\"],\"node_id\":1,\"issued_ms\":1796947201790,\"ttl_ms\":30000,\"expires_ms\":1796947231790,\"expires_in_ms\":'",
+      "at_ms": 370.4
+    },
+    {
+      "name": "lease numbers monotonic (lease_no>0, fence present)",
+      "ok": true,
+      "detail": "lease={'lease_id': '4165a3c3daf5432fae895154b687d4cc', 'lease_no': 1, 'mode': 'read', 'delegation': 'shared-read', 'keys': ['lease-read-1'], 'node_id': 1, 'issued_ms': 1796947201790, 'ttl_ms': 30000, 'expires_ms': 1796947231790, 'expires_in_ms': 29998, 'fence_epoch': 1, 'fence': 1, 'state': 'active', 'flushed_keys': []}",
+      "at_ms": 370.5
+    },
+    {
+      "name": "read lease grant warms node: exactly one gateway disk read per key",
+      "ok": true,
+      "detail": "dr0=5 dr1=6",
+      "at_ms": 373.1
+    },
+    {
+      "name": "delegated read via node 200 + node cache hit",
+      "ok": true,
+      "detail": "status=200 cache=hit served=node-1-cache err=None",
+      "at_ms": 375.1
+    },
+    {
+      "name": "repeated valid delegated reads add ZERO gateway disk reads",
+      "ok": true,
+      "detail": "d1=6 d2=6",
+      "at_ms": 379.4
+    },
+    {
+      "name": "second shared-read delegation on node 3 allowed",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"lease\":{\"lease_id\":\"bc656679a064428db3a9ad0028dc2007\",\"lease_no\":2,\"mode\":\"read\",\"delegation\":\"shared-read\",\"keys\":[\"lease-read-1\"],\"node_id\":3,\"issued_ms\":1796947201802,\"ttl_ms\":30000,\"ex'",
+      "at_ms": 383.7
+    },
+    {
+      "name": "node-3 shared cache serves hit",
+      "ok": true,
+      "detail": "status=200 cache=hit",
+      "at_ms": 385.7
+    },
+    {
+      "name": "exclusive write vs active shared reads -> 409 lease_conflict",
+      "ok": true,
+      "detail": "status=409 body=b'{\"error\":\"lease_conflict\",\"message\":\"requested delegation overlaps an active exclusive/conflicting lease\",\"conflicts\":[{\"lease_id\":\"4165a3c3daf5432fae895154b687d4cc\",\"lease_no\":1,\"mode\":\"read\",\"node_id\":1,\"keys\":[\"lease-read-1\"]},{\"lease_id'",
+      "at_ms": 386.7
+    },
+    {
+      "name": "fleet cache invalidation evicts jointly-held copies (>=2)",
+      "ok": true,
+      "detail": "status=200 evicted=2 body=b'{\"ok\":true,\"invalidation\":{\"ok\":true,\"evicted\":2,\"per_node\":{\"0\":0,\"1\":1,\"2\":0,\"3\":1}}}'",
+      "at_ms": 389.1
+    },
+    {
+      "name": "after invalidation delegated read misses node and refills from disk",
+      "ok": true,
+      "detail": "status=200 cache=miss",
+      "at_ms": 391.9
+    },
+    {
+      "name": "re-warmed delegated reads again add no disk reads",
+      "ok": true,
+      "detail": "d3=8 d4=8",
+      "at_ms": 399.2
+    },
+    {
+      "name": "write delegation granted",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"lease\":{\"lease_id\":\"7afa78e04582440a9270420404af39c4\",\"lease_no\":3,\"mode\":\"write\",\"delegation\":\"exclusive-write\",\"keys\":[\"write-commit-1\"],\"node_id\":1,\"issued_ms\":1796947201824,\"ttl_ms\":30'",
+      "at_ms": 403.9
+    },
+    {
+      "name": "write delegation stages change at node",
+      "ok": true,
+      "detail": "200 b'{\"staged\":true,\"lease_id\":\"7afa78e04582440a9270420404af39c4\",\"key\":\"write-commit-1\",\"sha256\":\"5b2713bbf3fe5efd76ec9d4009e76288d198219954f25a9b5c60bb622c1b4ecb\",\"size\":33,\"node_id\":1}'",
+      "at_ms": 405.9
+    },
+    {
+      "name": "staged change is NOT committed yet (old version served)",
+      "ok": true,
+      "detail": "body=b'committed-base-v1'",
+      "at_ms": 406.9
+    },
+    {
+      "name": "healthy writeback/reclaim flushes staged object to disk",
+      "ok": true,
+      "detail": "status=200 body=b'{\"ok\":true,\"writeback\":{\"ok\":true,\"node_id\":1,\"callback_id\":\"cb-2bd2825c1452\",\"reason\":\"client-writeback\",\"flushed\":[{\"lease_id\":\"7afa78e04582440a9270420404af39c4\",\"key\":\"write-commit-1\",\"version\":2,\"version_no\":10,\"sha256\":\"5b2713bbf3fe5efd76ec9d4009e76288d198219954f25a9b5c60bb622c1b4ecb\",\"size\":33'",
+      "at_ms": 413.0
+    },
+    {
+      "name": "after healthy reclaim new committed value is served",
+      "ok": true,
+      "detail": "status=200 ver=2",
+      "at_ms": 414.0
+    },
+    {
+      "name": "short-TTL write stages",
+      "ok": true,
+      "detail": "200",
+      "at_ms": 420.5
+    },
+    {
+      "name": "lease sweep expires the TTL lease",
+      "ok": true,
+      "detail": "200 b'{\"swept\":[{\"lease_id\":\"c5e7001ca0d74a9f8e5b1ec36b600325\",\"lease_no\":4,\"mode\":\"write\",\"delegation\":\"exclusive-write\",\"keys\":[\"expire-key\"],\"node_id\":2,\"issued_ms\":1796947201839,\"ttl_ms\":120,\"expires_ms'",
+      "at_ms": 722.8
+    },
+    {
+      "name": "writeback with expired lease -> 409",
+      "ok": true,
+      "detail": "status=409 body=b'{\"error\":\"lease_expired\",\"message\":\"delegation lease has expired; staged changes were not committed\",\"lease\":{\"lease_id\":\"c5e7001ca0d74a9f8e5b1ec36b600325\",\"lease_no\":4,\"mode\":\"write\",\"delegation\":\"ex'",
+      "at_ms": 723.9
+    },
+    {
+      "name": "timeout revocation keeps original committed version",
+      "ok": true,
+      "detail": "body=b'base-expire-version'",
+      "at_ms": 725.3
+    },
+    {
+      "name": "lease revoke 200",
+      "ok": true,
+      "detail": "200",
+      "at_ms": 735.6
+    },
+    {
+      "name": "writeback with revoked lease -> 409",
+      "ok": true,
+      "detail": "status=409 b'{\"error\":\"lease_revoked\",\"message\":\"delegation lease was revoked\",\"lease\":{\"lease_id\":\"50b025d588a040d18a77035eaacbcdd4\",\"lease_no\":5,\"mode\":\"write\",\"delegation\":\"exclusive-write\",\"keys\":[\"revoke-key\"'",
+      "at_ms": 736.9
+    },
+    {
+      "name": "revoked staging never reaches disk",
+      "ok": true,
+      "detail": "",
+      "at_ms": 738.1
+    },
+    {
+      "name": "node0 multi-key read delegation",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"lease\":{\"lease_id\":\"1854b78948f543ab807f3b0ece5fec44\",\"lease_no\":6,\"mode\":\"read\",\"delegation\":\"shared-read\",\"keys\":[\"blk-r1\",\"blk-r2\"],\"node_id\":0,\"issued_ms\":1796947202172,\"ttl_ms\":120000'",
+      "at_ms": 755.4
+    },
+    {
+      "name": "node0 multi-key write delegation",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"lease\":{\"lease_id\":\"aa183a8170544c53a1315659baf6b354\",\"lease_no\":7,\"mode\":\"write\",\"delegation\":\"exclusive-write\",\"keys\":[\"blk-w1\",\"blk-w2\"],\"node_id\":0,\"issued_ms\":1796947202179,\"ttl_ms\":1'",
+      "at_ms": 758.9
+    },
+    {
+      "name": "stage blk-w1 on blocked node",
+      "ok": true,
+      "detail": "200 b'{\"staged\":true,\"lease_id\":\"aa183a8170544c53a1315659baf6b354\",\"key\":\"blk-w1\",\"sha256\":\"c6c3829583b57a8c2971beec50a99b06d70da0cf9a118da3f55bfeaffdb8bb25\",\"size\":3'",
+      "at_ms": 761.4
+    },
+    {
+      "name": "stage blk-w2 on blocked node",
+      "ok": true,
+      "detail": "200 b'{\"staged\":true,\"lease_id\":\"aa183a8170544c53a1315659baf6b354\",\"key\":\"blk-w2\",\"sha256\":\"a65cd42dfa44f0e1f6b87313d735a1eb2d213a697feed75c2a31c4f7c0ac2844\",\"size\":3'",
+      "at_ms": 763.6
+    },
+    {
+      "name": "blockage armed (hung reclaim callback on node 0)",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"blockage\":{\"id\":\"blk-79071cdebd\",\"node_id\":0,\"keys\":[\"blk-r1\",\"blk-r2\",\"blk-w1\",\"blk-w2\"],\"lease_ids\":[\"1854b78948f543ab807f3b0ece5fec44\",\"aa183a8170544c53a1315659baf6b354\"],\"callback_id\":\"cb-hang-c99f8b3e82\",\"kind\":\"reclaim_cal'",
+      "at_ms": 770.0
+    },
+    {
+      "name": "diagnostics shows blocked node 0 and its 4 keys",
+      "ok": true,
+      "detail": "nodes=[0] keys=['blk-r1', 'blk-r2', 'blk-w1', 'blk-w2']",
+      "at_ms": 774.2
+    },
+    {
+      "name": "diagnostics reports two PIDs during blockage",
+      "ok": true,
+      "detail": "pids={'gateway': 4409, 'nodes': 4407}",
+      "at_ms": 774.3
+    },
+    {
+      "name": "diagnostics non-blocking (<1000ms per call)",
+      "ok": true,
+      "detail": "avg=3.2ms",
+      "at_ms": 790.5
+    },
+    {
+      "name": "initial blockage: missing-read -> 504",
+      "ok": true,
+      "detail": "status=504 body=b'{\"error\":\"gateway_stall\",\"message\":\"storage gateway stalled by a hung node reclaim callback\",\"blockage_id\":\"blk-79071cdebd\",\"node_id\":0,\"blocked_keys\":[\"blk-r1\"' err=None elapsed=2503ms",
+      "at_ms": 3298.4
+    },
+    {
+      "name": "initial blockage: missing-create -> 504",
+      "ok": true,
+      "detail": "status=504 body=b'{\"error\":\"gateway_stall\",\"message\":\"storage gateway stalled by a hung node reclaim callback\",\"blockage_id\":\"blk-79071cdebd\",\"node_id\":0,\"blocked_keys\":[\"blk-r1\"' err=None elapsed=2502ms",
+      "at_ms": 3298.4
+    },
+    {
+      "name": "initial blockage: conflict-write -> 504",
+      "ok": true,
+      "detail": "status=504 body=b'{\"error\":\"gateway_stall\",\"message\":\"storage gateway stalled by a hung node reclaim callback\",\"blockage_id\":\"blk-79071cdebd\",\"node_id\":0,\"blocked_keys\":[\"blk-r1\"' err=None elapsed=2502ms",
+      "at_ms": 3298.4
+    },
+    {
+      "name": "validation (digest) still returns 422 during blockage",
+      "ok": true,
+      "detail": "status=422",
+      "at_ms": 3299.6
+    },
+    {
+      "name": "504 counter advanced by the blocked traffic",
+      "ok": true,
+      "detail": "from 0 to 3",
+      "at_ms": 3302.6
+    },
+    {
+      "name": "interception counter advanced",
+      "ok": true,
+      "detail": "from 0 to 3",
+      "at_ms": 3302.7
+    },
+    {
+      "name": "in-flight requests are parked at the coordination gate",
+      "ok": true,
+      "detail": "waiters=10",
+      "at_ms": 3310.0
+    },
+    {
+      "name": "online hotfix 200, mode=fixed",
+      "ok": true,
+      "detail": "status=200 body=b'{\"ok\":true,\"mode\":\"fixed\",\"pids\":{\"gateway\":4409,\"nodes\":4407},\"blockage\":{\"id\":\"blk-79071cdebd\",\"node_id\":0,\"keys\":[\"blk-r1\",\"blk-r2\",\"blk-w1\",\"blk-w2\"],\"lease_ids\":[\"1854b78948f543ab807f3b0ece5fec44\",\"aa183a8170544c53a1315659baf6b354\"],\"c'",
+      "at_ms": 3312.3
+    },
+    {
+      "name": "10 in-flight requests completed after hotfix WITHOUT resend",
+      "ok": true,
+      "detail": "statuses=200,200,200,200,200,200,200,200,200,200 fix_call=2ms",
+      "at_ms": 3317.4
+    },
+    {
+      "name": "hung node-0 reclaim completed healthy and flushed 2 staged keys",
+      "ok": true,
+      "detail": "last_reclaim={\"callback_id\": \"cb-hang-c99f8b3e82\", \"ok\": true, \"reason\": \"initial-mode-hung-callback\", \"at_ms\": 1796947204740, \"flushed\": [{\"lease_id\": \"aa183a8170544c53a1315659baf6b354\", \"key\": \"blk-w1\", \"version\": 2, \"version_no\": 17, \"sha256\": \"c6c3829583b57a8c2971beec50a99b06d70da0cf9a118da3f55bfeaffdb8bb25\", \"size\": 34}, {\"lease_id\": \"aa183a8170544c53a1315659baf6b354\", \"key\": \"blk-w2\", \"version\": 2, \"vers",
+      "at_ms": 3320.4
+    },
+    {
+      "name": "hotfix reclaim persisted staged value for blk-w1",
+      "ok": true,
+      "detail": "status=200 body=b'blk-w1-committed-by-hotfix-reclaim'",
+      "at_ms": 3321.2
+    },
+    {
+      "name": "hotfix reclaim persisted staged value for blk-w2",
+      "ok": true,
+      "detail": "status=200 body=b'blk-w2-committed-by-hotfix-reclaim'",
+      "at_ms": 3321.8
+    },
+    {
+      "name": "blocked read key blk-r1 still served after hotfix",
+      "ok": true,
+      "detail": "",
+      "at_ms": 3322.4
+    },
+    {
+      "name": "blocked read key blk-r2 still served after hotfix",
+      "ok": true,
+      "detail": "",
+      "at_ms": 3323.0
+    },
+    {
+      "name": "hotfix keeps both PIDs unchanged",
+      "ok": true,
+      "detail": "before={'gateway': 4409, 'nodes': 4407} after={'gateway': 4409, 'nodes': 4407}",
+      "at_ms": 3325.1
+    },
+    {
+      "name": "system is in fixed mode for the hotfix workload",
+      "ok": true,
+      "detail": "mode=fixed",
+      "at_ms": 3327.4
+    },
+    {
+      "name": "stored 64 x 256KiB high-entropy objects",
+      "ok": true,
+      "detail": "0.40s, sample Shannon H=7.997 bits/byte",
+      "at_ms": 3724.1
+    },
+    {
+      "name": "all 64 big objects read back with matching SHA-256",
+      "ok": true,
+      "detail": "bad=[] verify=0.08s",
+      "at_ms": 3805.1
+    },
+    {
+      "name": "gateway volume occupancy <= 24 MiB after 16 MiB of objects",
+      "ok": true,
+      "detail": "used=17055821 bytes (16.27 MiB), limit=24 MiB",
+      "at_ms": 3808.3
+    },
+    {
+      "name": "node2 multi-key READ delegation over 8 healthy keys",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"lease\":{\"lease_id\":\"1f12ffdfd86441baa8915389a1956d77\",\"lease_no\":8,\"mode\":\"read\",\"delegation\":\"shared-read\",\"keys\":[\"health-00\",\"health-01\",\"health-02\",\"health-03\",\"health-04\",\"health-05\",'",
+      "at_ms": 3883.9
+    },
+    {
+      "name": "node2 multi-key WRITE delegation over 8 conflict keys",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"lease\":{\"lease_id\":\"f11e513f8a144a45b300b70ec375d053\",\"lease_no\":9,\"mode\":\"write\",\"delegation\":\"exclusive-write\",\"keys\":[\"conflict-00\",\"conflict-01\",\"conflict-02\",\"conflict-03\",\"conflict-0'",
+      "at_ms": 3887.1
+    },
+    {
+      "name": "node2 write delegation holds staged conflict change",
+      "ok": true,
+      "detail": "200",
+      "at_ms": 3889.6
+    },
+    {
+      "name": "shared caches jointly held on node1+node3",
+      "ok": true,
+      "detail": "201/201",
+      "at_ms": 3919.8
+    },
+    {
+      "name": "joint healthy shared caches invalidated first (>=6 entries)",
+      "ok": true,
+      "detail": "evicted=6 per_node={'0': 0, '1': 3, '2': 0, '3': 3}",
+      "at_ms": 3922.2
+    },
+    {
+      "name": "post-invalidation delegated read observes cache miss",
+      "ok": true,
+      "detail": "status=200 cache=miss",
+      "at_ms": 3925.7
+    },
+    {
+      "name": "node 2 suspended",
+      "ok": true,
+      "detail": "200 b'{\"ok\":true,\"node\":{\"node_id\":2,\"hung\":false,\"hang_keys\":[],\"suspended\":true,\"cache_entries\":8,\"staged_entries\":1,\"cache_bytes\":140,\"leases\":[{\"lease_id\":\"1f12ffdfd86441baa8915389a1956d77\",\"lease_no\":8'",
+      "at_ms": 3928.2
+    },
+    {
+      "name": "diagnostics lists suspended node 2",
+      "ok": true,
+      "detail": "suspended=[2]",
+      "at_ms": 3934.2
+    },
+    {
+      "name": "reads through suspended node fail fast with 503 while gateway stays up",
+      "ok": true,
+      "detail": "status=503 body=b'{\"error\":\"node_suspended\",\"message\":\"node 2 is suspended\",\"node_id\":2}'",
+      "at_ms": 3936.9
+    },
+    {
+      "name": "direct gateway read of healthy key unaffected by suspended node",
+      "ok": true,
+      "detail": "",
+      "at_ms": 3938.1
+    },
+    {
+      "name": "conflict-key writes: 350 ops (concurrency 4), zero failures (deadline 100ms)",
+      "ok": true,
+      "detail": "failures=0 sample=[]",
+      "at_ms": 5953.5,
+      "latency": {
+        "p50_ms": 22.29,
+        "p95_ms": 27.76,
+        "p99_ms": 28.96,
+        "max_ms": 30.06
+      }
+    },
+    {
+      "name": "conflict-key writes: p99 latency <= 100ms",
+      "ok": true,
+      "detail": "p99=28.96 max=30.06",
+      "at_ms": 5953.6
+    },
+    {
+      "name": "healthy-key read/write: 350 ops (concurrency 4), zero failures (deadline 100ms)",
+      "ok": true,
+      "detail": "failures=0 sample=[]",
+      "at_ms": 6836.7,
+      "latency": {
+        "p50_ms": 9.61,
+        "p95_ms": 14.59,
+        "p99_ms": 19.44,
+        "max_ms": 20.27
+      }
+    },
+    {
+      "name": "healthy-key read/write: p99 latency <= 100ms",
+      "ok": true,
+      "detail": "p99=19.44 max=20.27",
+      "at_ms": 6836.8
+    },
+    {
+      "name": "all conflict/healthy keys readable with valid digest after load",
+      "ok": true,
+      "detail": "bad=[]",
+      "at_ms": 6852.9
+    },
+    {
+      "name": "gateway peak RSS <= 64 MiB",
+      "ok": true,
+      "detail": "peak=28.89 MiB current=28.87 MiB",
+      "at_ms": 6857.5
+    },
+    {
+      "name": "volume still <= 24 MiB after 700 load ops",
+      "ok": true,
+      "detail": "used=16.27 MiB",
+      "at_ms": 6857.5
+    },
+    {
+      "name": "diagnostics responsive after load",
+      "ok": true,
+      "detail": "",
+      "at_ms": 6861.7
+    },
+    {
+      "name": "restart spawned fresh gateway PID",
+      "ok": true,
+      "detail": "pre=4409 post=4442",
+      "at_ms": 7199.1
+    },
+    {
+      "name": "restart spawned fresh node PID",
+      "ok": true,
+      "detail": "pre=4407 post=4440",
+      "at_ms": 7199.1
+    },
+    {
+      "name": "64 big objects survive original-volume restart",
+      "ok": true,
+      "detail": "bad=[]",
+      "at_ms": 7268.1
+    },
+    {
+      "name": "25 tracked key values survive restart",
+      "ok": true,
+      "detail": "mismatch=[]",
+      "at_ms": 7284.9
+    },
+    {
+      "name": "volume meta fence epoch persisted and advanced on reboot",
+      "ok": true,
+      "detail": "fence_epoch=2",
+      "at_ms": 7287.4
+    },
+    {
+      "name": "volume files on disk: all 64 big objects present by key id",
+      "ok": true,
+      "detail": "missing=[]",
+      "at_ms": 7288.3
+    },
+    {
+      "name": "volume directory on disk <= 24 MiB",
+      "ok": true,
+      "detail": "bytes=17061538 (16.27 MiB)",
+      "at_ms": 7288.4
+    },
+    {
+      "name": "writeback with post-recovery unknown/stale lease -> 409 (fencing)",
+      "ok": true,
+      "detail": "status=409 body=b'{\"error\":\"unknown_lease\",\"message\":\"unknown lease f11e513f8a144a45b300b70ec375d053 (recovery/fencing)\"}'",
+      "at_ms": 7289.6
+    },
+    {
+      "name": "new read delegation after restart works",
+      "ok": true,
+      "detail": "201 b'{\"ok\":true,\"lease\":{\"lease_id\":\"5ef5cda4ddce40198626cf1ef98069a2\",\"lease_no\":12,\"mode\":\"read\",\"delegation\":\"shared-read\",\"keys\":[\"big-000\"],\"node_id\":1,\"issued_ms\":1796947208712,\"ttl_ms\":30000,\"expire'",
+      "at_ms": 7300.5
+    },
+    {
+      "name": "post-restart delegated read serves 256KiB object via node",
+      "ok": true,
+      "detail": "status=200 cache=hit",
+      "at_ms": 7308.8
+    },
+    {
+      "name": "diagnostics fence epoch persisted and advanced (>=2)",
+      "ok": true,
+      "detail": "fence=2",
+      "at_ms": 7312.6
+    },
+    {
+      "name": "rollback scenario: stage on node0 write lease",
+      "ok": true,
+      "detail": "200",
+      "at_ms": 7330.3
+    },
+    {
+      "name": "rollback to initial mode 200 and re-arms blockage",
+      "ok": true,
+      "detail": "200 b'{\"ok\":true,\"mode\":\"initial\",\"pids\":{\"gateway\":4442,\"nodes\":4440},\"blockage\":{\"id\":\"blk-ddb3f08461\",\"node_id\":0,\"keys\":[\"rb-conflict\",\"rb-health\"],\"lease_ids\":[\"e1a16370a9354dd082e92f9458d6e82a\",\"ea19aaa991894cff89cf41ede34394b0\"],\"callback_'",
+      "at_ms": 7334.0
+    },
+    {
+      "name": "rollback diagnostics: mode=initial, blocked node0+keys",
+      "ok": true,
+      "detail": "mode=initial blocked=[{'id': 'blk-ddb3f08461', 'node_id': 0, 'keys': ['rb-conflict', 'rb-health'], 'lease_ids': ['e1a16370a9354dd082e92f9458d6e82a', 'ea19aaa991894cff89cf41ede34394b0'], 'callback_id': 'cb-hang-e011693423', 'kind': 'reclaim_callback_hung', 'state': 'active', 'started_ms': 1796947208754, 'age_ms': 5, 'waiters': 0, 'reclaim_status': None}]",
+      "at_ms": 7337.7
+    },
+    {
+      "name": "rollback does NOT change either PID",
+      "ok": true,
+      "detail": "before={'gateway': 4442, 'nodes': 4440} after={'gateway': 4442, 'nodes': 4440}",
+      "at_ms": 7337.7
+    },
+    {
+      "name": "rollback reproduces 504 on missing-key read",
+      "ok": true,
+      "detail": "status=504 body=b'{\"error\":\"gateway_stall\",\"message\":\"storage gateway stalled by a hung node reclaim callback\",\"blockage_id\":\"blk-ddb3f084'",
+      "at_ms": 12341.3
+    },
+    {
+      "name": "rollback reproduces 504 on key write",
+      "ok": true,
+      "detail": "status=504 body=b'{\"error\":\"gateway_stall\",\"message\":\"storage gateway stalled by a hung node reclaim callback\",\"blockage_id\":\"blk-ddb3f084'",
+      "at_ms": 12341.4
+    },
+    {
+      "name": "504 counter grows again after rollback",
+      "ok": true,
+      "detail": "from 0 to 2",
+      "at_ms": 12347.6
+    },
+    {
+      "name": "PIDs still unchanged after reproduced 504s",
+      "ok": true,
+      "detail": "pids={'gateway': 4442, 'nodes': 4440}",
+      "at_ms": 12347.6
+    },
+    {
+      "name": "rollback leaves new rb-conflict value committed on disk",
+      "ok": true,
+      "detail": "disk file differs",
+      "at_ms": 12347.8
+    },
+    {
+      "name": "rollback leaves all 64 big objects on disk",
+      "ok": true,
+      "detail": "missing=[]",
+      "at_ms": 12349.2
+    },
+    {
+      "name": "volume remains within 24 MiB after rollback",
+      "ok": true,
+      "detail": "16.27 MiB",
+      "at_ms": 12353.0
+    },
+    {
+      "name": "second hotfix after rollback -> fixed",
+      "ok": true,
+      "detail": "200",
+      "at_ms": 12357.9
+    },
+    {
+      "name": "second hotfix keeps both PIDs identical",
+      "ok": true,
+      "detail": "pids={'gateway': 4442, 'nodes': 4440} vs {'gateway': 4442, 'nodes': 4440}",
+      "at_ms": 12369.5
+    },
+    {
+      "name": "rollback retained new value; hotfix flush landed staged value",
+      "ok": true,
+      "detail": "status=200 body=b'rb-conflict-staged-through-rollback-callback'",
+      "at_ms": 12370.5
+    },
+    {
+      "name": "rollback retained healthy key value",
+      "ok": true,
+      "detail": "",
+      "at_ms": 12371.7
+    },
+    {
+      "name": "big object still served after rollback/hotfix cycle",
+      "ok": true,
+      "detail": "",
+      "at_ms": 12373.2
+    }
+  ],
+  "mode": "standalone",
+  "out_dir": "/tmp/sc-final2",
+  "fatal": null,
+  "args": {
+    "out_dir": "/tmp/sc-final2",
+    "gateway_url": "None",
+    "nodes_url": "None",
+    "compose": "False",
+    "compose_project_dir": "/workspace",
+    "load_count": "350",
+    "load_timeout_ms": "100",
+    "load_sla_ms": "100",
+    "load_concurrency": "0",
+    "server_workers": "80",
+    "keep_run": "False",
+    "no_publish": "False"
+  }
+}

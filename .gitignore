@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local runtime state / logs
+/tmp/
+*.log
+run/
+
+# Keep published verification results (results/selfcheck-report.*) tracked.
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

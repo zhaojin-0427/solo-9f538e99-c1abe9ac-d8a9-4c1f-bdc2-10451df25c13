@@ -1,0 +1,10 @@
+.git
+.gitignore
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+results/
+tmp/
+*.log
+.DS_Store
